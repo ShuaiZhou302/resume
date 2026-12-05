@@ -7,7 +7,7 @@
 \geometry{letterpaper, margin=0.75in} % Set paper size and margins
 \usepackage{titlesec} % For section title formatting
 \usepackage{enumitem} % For itemized list formatting
-\usepackage{etaremune} % Automatically number publications in reverse order
+\usepackage{etaremune} % Automatically number conference proceedings in reverse order
 % \usepackage[hidelinks]{hyperref} % For hyperlinks, without colors and borders
 \usepackage[colorlinks=true,    % 彩色文字而不是彩色边框
             linkcolor=blue,     % 文内交叉引用（\ref等）的颜色
@@ -29,9 +29,9 @@
 %%%%%%%%%%
 
 
-% Separate reverse-numbered publication lists: P = preprint, C = conference.
-% Add new papers at the top of the appropriate list. Compile three times
-% after changing the lists so counts and cross-references both settle.
+% Conference proceedings use reverse numbering.
+% Preprints use ascending numbering in the chosen display order below.
+% Recompile after changing the lists so counts and cross-references settle.
 \newenvironment{publicationlist}[1]{%
     \renewcommand{\theenumi}{#1\arabic{enumi}}%
     \renewcommand{\labelenumi}{[\theenumi]}%
@@ -92,9 +92,20 @@
 {\textbf{\fontsize{12pt}{4pt}\selectfont P}\textbf{\scshape REPRINTS}}
 % \par\vspace{4pt}\noindent
 \vspace{-0.05in}
-\begin{publicationlist}{P}
+\begin{enumerate}[label={[P\arabic*]},ref={P\arabic*},leftmargin=2.8em,
+    labelwidth=2.3em,labelsep=0.5em,parsep=0pt]
+\item\phantomsection\label{pub:egox} \textbf{EgoX: Egocentric Cross-Embodiment Manipulation with Embodiment Dreaming}
+\par\textup{Yaru Niu*, Binghong Chen*, Changwei Yao*, Shangtao Li*, Zhenlong Fang, Revanth Krishna Senthilkumaran, \\ \underline{Shuai Zhou}, Yuemin Mao, Kalie Ching, Po-Ju Chao, Yudong Luo, Peiqi Yu, Heng Zhang, Hao Zhang, Bingqing Chen, Chen Qiu, H.~Eric Tseng, Ye Yuan, Umar Iqbal, Changliu Liu, Jonathan Francis, Ding Zhao. \\ \textbf{Under Review, 2026} \href{https://arxiv.org/abs/2611.16728}{[Paper]}}
+\item\phantomsection\label{pub:activescale} \textbf{ActiveScale: Scaling Active Perception for Robots across
+Model, Data, and Hardware}
+\par\textup{\underline{Shuai Zhou}*, Kaisheng Pang*, Wenxuan Song, Wenjie Zhang, Xinhu Zheng, Haoang Li. \\ \textbf{Under Review, 2026}  \href{https://arxiv.org/abs/2609.18514}{[Paper]}}
+\item\phantomsection\label{pub:uniwam} \textbf{UniWAM: Unified World-Action Model}
+\par\textup{Jiayi Chen*, Wenxuan Song*, Jingbo Wang*, \underline{Shuai Zhou*}, Xicheng Gong*, Zehua Fan, Ziyang Zhou, Junwu E, Haodong Yan, Fuhao Li, Qize Yu, Xu Huang, Pengwei Wang, Wen Chen, Shunbo Zhou, Haoang Li. \\ \textbf{Under Review, 2026} \href{https://arxiv.org/abs/2610.02054}{[Paper]}}
+\item\phantomsection\label{pub:execution-mapf} \textbf{From Discrete Plans to Real-World Execution: A World-Model-Driven Framework for Execution-Aware Multi-Agent Path Finding}
+\par\textup{Jingtian Yan, \underline{Shuai Zhou}, He Jiang, Stephen Smith, Jiaoyang Li. \\ \textbf{Under Review, 2026} \href{https://arxiv.org/abs/2511.21886}{[Paper]}}
 \item\phantomsection\label{pub:lsrp-star} \textbf{LSRP*: Scalable and Anytime Planning for Multi-Agent Path Finding with Asynchronous Actions}
 \par\textup{Dachuan Liu*, \underline{Shuai Zhou}*, Shizhe Zhao, Zhongqiang Ren. \\ \textbf{Under Review, 2026} \href{https://arxiv.org/abs/2611.10363}{[Paper]}}
+
 % \par\textup{Under Review, 2026. \href{https://arxiv.org/abs/2604.13015}{[Paper]} \href{https://humanoid-touch-dream.github.io/}{[Project]} \href{https://github.com/chrisyrniu/humanoid-touch-dream}{[Code]} 
 % \href{https://spectrum.ieee.org/video-friday-humanoid-robot-production}{[Media]}
 % }
@@ -102,22 +113,13 @@
 % \par\textup{Yaru Niu, Binghong Chen, Zhenlong Fang, Changwei Yao, Hao Zhang, Yuemin Mao, \underline{\textbf{Shuai Zhou}}, Bingqing Chen, Chen Qiu, Eric H. Tseng, Jonathan Francis, Ding Zhao. }
 % \par\textup{Under Review, 2026. \href{https://humanoid-touch-dream.github.io/}{[Project]}
 % }
-\item\phantomsection\label{pub:activescale} \textbf{ActiveScale: Scaling Active Perception for Robots across
-Model, Data, and Hardware}
-\par\textup{\underline{Shuai Zhou}*, Kaisheng Pang*, Wenxuan Song, Wenjie Zhang, Xinhu Zheng, Haoang Li. \\ \textbf{Under Review, 2026}  \href{https://arxiv.org/abs/2609.18514}{[Paper]}}
-\item\phantomsection\label{pub:uniwam} \textbf{UniWAM: Unified World-Action Model}
-\par\textup{Jiayi Chen*, Wenxuan Song*, Jingbo Wang*, \underline{Shuai Zhou*}, Xicheng Gong*, Zehua Fan, Ziyang Zhou, Junwu E, Haodong Yan, Fuhao Li, Qize Yu, Xu Huang, Pengwei Wang, Wen Chen, Shunbo Zhou, Haoang Li. \\ \textbf{Under Review, 2026} \href{https://arxiv.org/abs/2610.02054}{[Paper]}}
 
-\item\phantomsection\label{pub:execution-mapf} \textbf{From Discrete Plans to Real-World Execution: A World-Model-Driven Framework for Execution-Aware Multi-Agent Path Finding}
-\par\textup{Jingtian Yan, \underline{Shuai Zhou}, He Jiang, Stephen Smith, Jiaoyang Li. \\ \textbf{Under Review, 2026} \href{https://arxiv.org/abs/2511.21886}{[Paper]}}
 % \par\textup{Under Review, 2026. \href{https://arxiv.org/abs/2511.21886}{[Paper]}}
-\item\phantomsection\label{pub:egox} \textbf{EgoX: Egocentric Cross-Embodiment Manipulation with Embodiment Dreaming}
-\par\textup{Yaru Niu*, Binghong Chen*, Changwei Yao*, Shangtao Li*, Zhenlong Fang, Revanth Krishna Senthilkumaran, \underline{Shuai Zhou}, Yuemin Mao, Kalie Ching, Po-Ju Chao, Yudong Luo, Peiqi Yu, Heng Zhang, Hao Zhang, Bingqing Chen, Chen Qiu, H.~Eric Tseng, Ye Yuan, Umar Iqbal, Changliu Liu, Jonathan Francis, Ding Zhao. \\ \textbf{Under Review, 2026} \href{https://arxiv.org/abs/2611.16728}{[Paper]}}
 
 % \item \textbf{EgoANT: 
 % Segmentation and Annotation for Egocentric Human Video with open-source VLM}
 % \par\textup{\underline{Shuai Zhou} \textbf{Blog, 2026} \href{https://www.shuai-zhou.com/egoant-report/?lang=en}{[Blog]}}
-\end{publicationlist}
+\end{enumerate}
 \vspace{-0.02in}
 {\textbf{\fontsize{12pt}{4pt}\selectfont C}\textbf{\scshape ONFERENCE PROCEEDINGS}}
 \vspace{-0.05in}
@@ -150,7 +152,7 @@ Model, Data, and Hardware}
 \vspace{-0.05in}
 \begin{itemize}
     \item Action tokenization for generative dexterous manipulation control.
-    \item Dexterous manipulation for tool use with curriculum learning.
+    \item Agentic dexterous manipulation for tool use with Red-Blue Teaming.
 \end{itemize}
 \vspace{-0.02in}
 {\textbf{\fontsize{12pt}{4pt}\selectfont H}\textbf{\scshape ONG KONG UNIVERSITY OF SCIENCE AND TECHNOLOGY (GUANGZHOU) \hfill Guangzhou, China}}
@@ -161,6 +163,7 @@ Model, Data, and Hardware}
 \vspace{-0.05in}
 \begin{itemize}
     % \item \textbf{Research Topics}: Robot Foundation Model, Active Perception, Egocentric Human Data
+    \item Unifying Information Seeking and Filtering for Robot Active Perception via Agentic Real2Sim2Real.
     \item Scaling Active Perception VLA with AMP teleoperation system and Human-Robot co-training [\ref{pub:activescale}].
     \item World action model pretraining with egocentric-human data and corresponding annotation pipeline [\ref{pub:uniwam}].
     % \item Learning versatile humanoid manipulation policy and developing robust lower-body controller [2].
